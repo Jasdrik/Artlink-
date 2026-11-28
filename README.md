@@ -98,3 +98,21 @@ El proyecto se dividirá en los siguientes módulos lógicos dentro de Django:
 
 ## C. Rama Ascendente (Fase de Validación)
 *(Se completará en futuras fases: pruebas de integración, pruebas de sistema y pruebas de aceptación).*
+
+## Cómo ejecutar el proyecto
+
+1. Instalar Docker Desktop.
+2. Copiar `.env.example` como `.env` y ajustar los valores.
+3. Ejecutar `docker compose up --build`.
+4. Aplicar migraciones: `docker compose run --rm web python manage.py migrate`.
+5. Crear administrador: `docker compose run --rm web python manage.py createsuperuser`.
+6. Abrir http://localhost:8000
+
+## Roles y acceso
+
+| Rol | Cómo se obtiene | Panel |
+|---|---|---|
+| Visitante | Sin cuenta | Página de inicio |
+| Artista / Cliente | Registro público | `/usuarios/panel/artista/` y `/usuarios/panel/cliente/` |
+| Gestor | Lo asigna el administrador desde `/admin/` | `/usuarios/panel/gestor/` |
+| Administrador | Superusuario | `/usuarios/panel/administrador/` |
