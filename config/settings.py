@@ -123,3 +123,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # Tipo de clave primaria por defecto
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Redirecciones de autenticación
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "panel"   # tras iniciar sesión, cada usuario va a su panel
+LOGOUT_REDIRECT_URL = "inicio"

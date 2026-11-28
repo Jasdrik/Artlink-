@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+    <h1>Bienvenido a ArtLink</h1>
+    <p>Portafolios y red de artistas.</p>
+    {% if user.is_authenticated %}
+        <p>Has iniciado sesión como <strong>{{ user.get_rol_display }}</strong>.</p>
+    {% else %}
+        <p>Eres visitante. Regístrate o inicia sesión para participar.</p>
+    {% endif %}
+{% endblock %}

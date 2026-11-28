@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registro | ArtLink{% endblock %}
+
+{% block contenido %}
+    <h2>Crear cuenta</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        {# Recorre cada campo del formulario y muestra sus errores en rojo #}
+        {% for campo in form %}
+            <p>
+                {{ campo.label_tag }} {{ campo }}
+                {% for error in campo.errors %}
+                    <br><span class="error">{{ error }}</span>
+                {% endfor %}
+            </p>
+        {% endfor %}
+
+        <button type="submit">Registrarme</button>
+    </form>
+    <p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+{% endblock %}
